@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="CyberNews - Your cybersecurity news dashboard.">
+
+    <title>CyberNews - Cybersecurity News</title>
+
+    <!-- CSS STYLESHEET -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="/" class="logo">CyberNews</a>
+
+            <nav class="main-navigation" aria-label="Main navigation">
+                <a href="/" class="active">Home</a>
+                <a href="#latest">Latest News</a>
+                <a href="#categories">Categories</a>
+                <a href="#about">About</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+
+        <!-- FEATURED STORY -->
+        <section class="featured-section" id="featured">
+
+            <div class="featured-content">
+
+                <span class="section-label">FEATURED STORY</span>
+
+                <h1>Stay Ahead of Cyber Threats</h1>
+
+                <p>
+                    Your central dashboard for cybersecurity news,
+                    vulnerabilities, security research and emerging
+                    cyber threats.
+                </p>
+
+                <a href="#latest" class="primary-button">
+                    Explore Latest News
+                </a>
+
+            </div>
+
+            <div class="featured-highlight">
+
+                <span class="highlight-label">CYBERSECURITY INSIGHTS</span>
+
+                <h2>Understanding Modern Cybersecurity Threats</h2>
+
+                <p>
+                    Explore security developments and learn more
+                    about protecting digital systems.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- NEWS CATEGORIES -->
+        <section class="categories-section" id="categories">
+
+            <div class="section-heading">
+                <span class="section-label">EXPLORE</span>
+                <h2>News Categories</h2>
+                <p>
+                    Select a category to filter cybersecurity articles.
+                </p>
+            </div>
+
+            <div class="category-list">
+
+                <button type="button" class="category-tag active"
+                        data-category-filter="all" aria-pressed="true">
+                    All
+                </button>
+
+                <button type="button" class="category-tag"
+                        data-category-filter="malware" aria-pressed="false">
+                    Malware
+                </button>
+
+                <button type="button" class="category-tag"
+                        data-category-filter="cyber-attacks" aria-pressed="false">
+                    Cyber Attacks
+                </button>
+
+                <button type="button" class="category-tag"
+                        data-category-filter="data-breaches" aria-pressed="false">
+                    Data Breaches
+                </button>
+
+                <button type="button" class="category-tag"
+                        data-category-filter="network-security" aria-pressed="false">
+                    Network Security
+                </button>
+
+                <button type="button" class="category-tag"
+                        data-category-filter="ai-security" aria-pressed="false">
+                    AI Security
+                </button>
+
+                <button type="button" class="category-tag"
+                        data-category-filter="vulnerabilities" aria-pressed="false">
+                    Vulnerabilities
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- LATEST NEWS -->
+        <section class="news-section" id="latest">
+
+            <div class="section-heading">
+
+                <span class="section-label">LATEST UPDATES</span>
+
+                <h2>Latest Cybersecurity News</h2>
+
+                <p>
+                    Explore our cybersecurity news collection.
+                </p>
+
+            </div>
+
+
+            <!-- ARTICLE SEARCH -->
+            <div class="search-section">
+
+                <label for="article-search">Search Articles</label>
+
+                <input
+                    type="search"
+                    id="article-search"
+                    placeholder="Search headlines, descriptions or categories..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <!-- NEWS ARTICLE GRID -->
+            <div class="news-grid">
+
+                {% for article in articles %}
+
+                    <article
+                        class="news-card"
+                        data-category="{{ article.category|lower|replace(' ', '-') }}"
+                    >
+
+                        <div class="article-header">
+
+                            <span class="article-category">
+                                {{ article.category }}
+                            </span>
+
+                        </div>
+
+                        <div class="article-content">
+
+                            <h3>{{ article.headline }}</h3>
+
+                            <p class="article-description">
+                                {{ article.description }}
+                            </p>
+
+                            <div class="article-meta">
+
+                                <span>
+                                    Source: {{ article.source }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- EMPTY SEARCH RESULTS -->
+            <p id="no-results" class="no-results" hidden>
+                No matching articles found.
+            </p>
+
+        </section>
+
+
+        <!-- DEMONSTRATION CONTENT NOTICE -->
+        <section class="demo-notice">
+
+            <p>
+                All current articles are fictional demonstration content.
+                Live news sources have not been connected yet.
+            </p>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer" id="about">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+
+                <h2>CyberNews</h2>
+
+                <p>
+                    Your central destination for cybersecurity news
+                    and security research.
+                </p>
+
+            </div>
+
+            <div class="footer-information">
+
+                <p>CyberNews - Educational Project</p>
+
+                <p>All demonstration articles are fictional.</p>
+
+                <p>&copy; 2026 CyberNews. All rights reserved.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
