@@ -355,3 +355,79 @@ a {
         font-size: 1.5rem;
     }
 }
+
+
+/* ============================================================
+   SEARCH AND INTERACTIVE CATEGORY FILTERS
+   ============================================================ */
+
+
+/* SEARCH FIELD */
+
+.search-section {
+    max-width: 600px;
+    margin-bottom: 25px;
+}
+
+.search-section label {
+    display: block;
+    color: #e2e8f0;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.search-section input {
+    width: 100%;
+    padding: 13px 15px;
+    background-color: #111c30;
+    border: 1px solid #29476b;
+    border-radius: 6px;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+}
+
+.search-section input:focus {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+.search-section input::placeholder {
+    color: #94a3b8;
+}
+
+
+/* CATEGORY FILTER BUTTONS */
+
+.category-tag {
+    font-family: Arial, sans-serif;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.category-tag:hover,
+.category-tag.active {
+    background-color: #075985;
+    color: #ffffff;
+    border-color: #0ea5e9;
+}
+
+/* HIDDEN ARTICLES */
+
+.news-card[hidden] {
+    display: none;
+}
+
+
+/* EMPTY SEARCH RESULTS */
+
+.no-results {
+    color: #f59e0b;
+    background-color: #172a45;
+    padding: 18px;
+    border-radius: 6px;
+}
+
+.no-results[hidden] {
+    display: none;
+}
