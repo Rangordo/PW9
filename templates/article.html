@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="{{ article.description }}">
+
+    <title>{{ article.headline }} - CyberNews</title>
+
+    <!-- CSS STYLESHEET -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-content">
+
+            <a href="/" class="logo">CyberNews</a>
+
+            <nav class="main-navigation" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a href="/#latest">Latest News</a>
+                <a href="/#categories">Categories</a>
+                <a href="/#about">About</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- ARTICLE CONTENT -->
+    <main class="container article-page">
+
+        <a href="/#latest" class="article-back-link">
+            &larr; Back to Latest News
+        </a>
+
+        <article class="article-detail">
+
+            <span class="section-label">CYBERSECURITY NEWS</span>
+
+            <span class="article-category">
+                {{ article.category }}
+            </span>
+
+            <h1 class="article-detail-title">
+                {{ article.headline }}
+            </h1>
+
+            <p class="article-detail-description">
+                {{ article.description }}
+            </p>
+
+            <div class="article-detail-meta">
+
+                <span>Source: {{ article.source }}</span>
+
+                {% if article.published_at %}
+                    <span>Published: {{ article.published_at }}</span>
+                {% endif %}
+
+            </div>
+
+            <div class="article-body">{{ article.content }}</div>
+
+            <div class="demo-notice">
+                <p>
+                    This is fictional educational demonstration content.
+                </p>
+            </div>
+
+            <a href="/" class="primary-button">
+                Return to CyberNews
+            </a>
+
+        </article>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer" id="about">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+                <h2>CyberNews</h2>
+
+                <p>
+                    Your central destination for cybersecurity news
+                    and security research.
+                </p>
+            </div>
+
+            <div class="footer-information">
+                <p>CyberNews - Educational Project</p>
+                <p>All demonstration articles are fictional.</p>
+                <p>&copy; 2026 CyberNews. All rights reserved.</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
